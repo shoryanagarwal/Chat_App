@@ -4,6 +4,7 @@ const PORT=3000;
 
 const app=express();
 const http=require('http');
+const { log } = require('console');
 
 const server = http.createServer(app);
 
@@ -11,17 +12,13 @@ const io= socketio(server);
 
 
 io.on('connection',(socket)=>{
-    console.log('a user connected');
 
-    socket.on('from client to server',()=>{
-        console.log("collected an event from client"); 
-    })
-
-    setInterval(()=>{
-
-        socket.emit('from server to client')
-
-    },1000)
+   socket.on('msg_send',(data)=>{
+        io.emit('msg_received',data)
+        
+        
+        
+        })
     
 })
 

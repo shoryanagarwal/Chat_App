@@ -1,26 +1,34 @@
+
 const socket = io();
 
-socket.on('connect', () => {
-    console.log('Connected to server');
-});
+let btn = document.getElementById('btn');
+
+let inputMsg = document.getElementById('newmsg')
 
 
-let btn=document.getElementById('btn');
+let msglist = document.getElementById('ulid');
 
-btn.onclick= function exec(){
+btn.onclick = function exec(){
 
-    socket.emit('from client to server');
-    console.log('btn clicked');
+
+    socket.emit('msg_send',{
+        msg: inputMsg.value
+    })
     
+
+
+
+
 }
 
 
-socket.on('from server to client',()=>{
-    console.log("collected a new event from server");
+socket.on('msg_received',(data)=>{
     
-    const div= document.createElement('div');
-    div.innerText='Message from server';
-    console.log(div);
     
-    document.body.appendChild(div);
+    console.log(data);
+    
+    let li= document.createElement('li');
+    li.innerText=data.msg;
+    msglist.appendChild(li);
+
 })
