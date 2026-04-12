@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Chat APP</h1>
+    <input id="startChat" data-roomId="<%= id %>" type="hidden">
+    <input type="text" id="username" placeholder="username...">
+    <input type="text" id="newmsg" placeholder="Type message">   
+
+
+    <button id="btn" class="btn btn-primary">Send</button>
+
+    <ul id="ulid">
+
+        <% for(let i=0; i < chats.length; i++) { %>
+        
+            <li><%= chats[i].user %> : <%= chats[i].content %></li>
+        <% } %>
+
+    </ul>
+  
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+<script>
+        
+    const socket = io();
+
+
+
+    const startChat=document.getElementById('startChat');
+
+
+
+    let btn = document.getElementById('btn');
+    let username=document.getElementById('username');
+    let inputMsg = document.getElementById('newmsg')
+
+
+    let msglist = document.getElementById('ulid');
+
+        btn.onclick = function exec(){
+
+
+            socket.emit('msg_send',{
+                msg: inputMsg.value,
+                username: username.value,
+                roomId:startChat.getAttribute('data-roomId')
+            })
+            
+        }
+
+        socket.emit('join_room',{
+                roomId:startChat.getAttribute('data-roomId')
+            })
+        
+
+
+
+        socket.on('msg_received',(data)=>{
+            
+            
+            
+            let li= document.createElement('li');
+            li.innerText=`${data.username} : ${data.msg}`;
+            msglist.appendChild(li);
+
+        
+        })
+</script>
+
+</body>
+</html>
